@@ -9,3 +9,5 @@ Create the fixture-only `rybbit_dispatch` role and apply `relay/claim.sql` in th
 The native HTTP journey exercises transport and business hooks. The Node suite uses a deterministic DOM and clock for browser event semantics. Its results are separate from rendered browser and accessibility checks.
 
 For the rendered front-end check, start a synthetic local datagram listener before opening the page. Run Chromium and Odoo in the same isolated loopback network. Open DevTools Protocol on port 9222 inside that namespace and run `node tests/native/browser.mjs`. The test uses a normal browser user agent for the consent journey. The default headless agent is deliberately excluded. It also adds a synthetic tagged CTA to the page so that a trusted browser click can exercise the installed asset.
+
+On a separate fresh Community database, install the core and CRM addon and run `tests/native/admission.py` through Odoo shell. This check compares real public, empty and staff recordsets using a synthetic request facade. It rolls the fixture transaction back.

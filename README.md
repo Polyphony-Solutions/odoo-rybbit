@@ -15,6 +15,7 @@ In **Website → Configuration → Settings**, select the website and find **Ryb
 - [Configure an isolated installation](docs/OPERATOR.md)
 - [Event definitions and privacy boundaries](docs/DATA-FLOW.md)
 - [Source and licence inventory](docs/PROVENANCE.md)
+- [Release candidate qualification](docs/QUALIFICATION.md)
 - [Run the native synthetic journey](tests/native/README.md)
 
 Run the offline contracts from the repository root with Python 3.11+ and Node 18+.
