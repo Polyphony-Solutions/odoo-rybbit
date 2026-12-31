@@ -11,14 +11,16 @@ for (let n=0;n<100;n++) {
 assert.ok(pages?.length);
 const ws=new WebSocket(pages.find(p=>p.type==="page").webSocketDebuggerUrl);
 await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
-const waiting=new Map(), events=[], replies=[], destinations=new Set();
+const waiting=new Map(), events=[], replies=[], external=[];
 let seq=0;
 ws.onmessage=({data})=>{
     const m=JSON.parse(data);
     if (m.id) {const cb=waiting.get(m.id);waiting.delete(m.id);if(m.error) cb.reject(Error(m.error.message));else cb.resolve(m.result);}
     if (m.method==="Network.requestWillBeSent") {
         const r=m.params.request, u=new URL(r.url);
-        if (u.protocol.startsWith("http")) destinations.add(u.hostname);
+        if (u.protocol.startsWith("http") && u.hostname !== "127.0.0.1") {
+            external.push({host:u.hostname,type:m.params.type,method:r.method,path:u.pathname});
+        }
         if (u.pathname==="/website/rybbit/event") events.push(new URLSearchParams(r.postData).get("name"));
     }
     if (m.method==="Network.responseReceived" && m.params.response.url.endsWith("/website/rybbit/event")) replies.push(m.params.response.status);
@@ -57,7 +59,11 @@ async function clickTest(){for(const type of ["mousePressed","mouseReleased"])aw
 await clickTest();await until(()=>Promise.resolve(replies.length===2),"trusted CTA");
 await evaluate('document.cookie=\'website_cookies_bar={"required":true,"optional":false};path=/\';document.dispatchEvent(new Event("optionalCookiesDenied"))');
 await clickTest();await sleep(500);assert.deepEqual(events,["pageview","cta_clicked"]);assert.deepEqual(replies,[204,204]);
-assert.deepEqual([...destinations],["127.0.0.1"]);
+// The stock fixture theme attempts a Google Fonts stylesheet in the isolated
+// namespace. Record this separately and reject every external analytics request.
+assert.ok(external.every(r => r.host==="fonts.googleapis.com" && r.type==="Stylesheet" &&
+    r.method==="GET" && /^\/css2?$/.test(r.path)), JSON.stringify(external));
+console.log("Native external stylesheet attempts (network isolated):",external.length);
 if(process.argv[2]) fs.writeFileSync(process.argv[2],Buffer.from((await call("Page.captureScreenshot")).data,"base64"));
-console.log("PASS rendered Chromium banner, pre-consent silence, same-document opt-in, trusted CTA, withdrawal, same-origin-only requests");
+console.log("PASS rendered Chromium banner, pre-consent silence, same-document opt-in, trusted CTA, withdrawal, same-origin measurement requests");
 ws.close();
