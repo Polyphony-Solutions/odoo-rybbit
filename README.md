@@ -2,6 +2,8 @@
 
 # Website measurement for Odoo 20 and Rybbit
 
+**[Beta 1](https://github.com/Polyphony-Solutions/odoo-rybbit/releases/tag/v20.0.1.0.0-beta.1)** is available for evaluation on Odoo 20.
+
 Count the public content and actions that precede enquiries and bookings. Each website starts with measurement switched off. The integration uses Odoo’s native cookie choice and sends a small event contract to a separately operated Rybbit server.
 
 | Addon | Purpose | Dependencies |
@@ -15,7 +17,7 @@ In **Website → Configuration → Settings**, select the website and find **Ryb
 - [Configure an isolated installation](docs/OPERATOR.md)
 - [Event definitions and privacy boundaries](docs/DATA-FLOW.md)
 - [Source and licence inventory](docs/PROVENANCE.md)
-- [Release candidate qualification](docs/QUALIFICATION.md)
+- [Beta qualification](docs/QUALIFICATION.md)
 - [Run the native synthetic journey](tests/native/README.md)
 
 Run the offline contracts from the repository root with Python 3.11+ and Node 18+.
@@ -25,4 +27,4 @@ python3 -m unittest discover -s tests -v
 node --test tests/browser.test.cjs
 ```
 
-Maintained by Polyphony Solutions Ltd. The candidate source uses LGPL-3.0-only, represented by `LGPL-3` in Odoo. See [the licence](LICENSE).
+Maintained by Polyphony Solutions Ltd. The source uses LGPL-3.0-only, represented by `LGPL-3` in Odoo. See [the licence](LICENSE).

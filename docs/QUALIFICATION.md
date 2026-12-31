@@ -1,4 +1,4 @@
-# Release candidate qualification
+# Beta 1 qualification
 
 Odoo 20.0-20261203, PostgreSQL 16 and Chromium 156 were used with fictional data. The native Odoo image digest was `sha256:d6055b1c76fab523e9e441c8ce89d8392c634a18f28f604ad4b4d89c9dcff11b`. Runtime tests used isolated loopback networking, a Unix socket and an in-process mock HTTPS receiver.
 
@@ -17,4 +17,4 @@ Odoo 20.0-20261203, PostgreSQL 16 and Chromium 156 were used with fictional data
 
 Actual storage and dashboard reporting on a self-hosted Rybbit v2.10.0 receiver remain unverified. The public API can accept an event that the site excludes. Commission the separate receiver before reporting coverage. Qualify deployment-specific routes, old consent choices, proxy caching, translations, data retention and the production restore fence. Record DNS and TLS policy and the actual downstream payloads at commissioning.
 
-The settings check covers the native view definition and access. No full screen-reader or accessibility conformance assessment was performed. A marked synthetic CTA exercised browser instrumentation. The operator must check actual site markup and business journeys. Real conversations and commercial outcomes require Odoo evidence. Publication requires the owner’s provenance review and approval.
+The settings check covers the native view definition and access. No full screen-reader or accessibility conformance assessment was performed. A marked synthetic CTA exercised browser instrumentation. The operator must check actual site markup and business journeys. Real conversations and commercial outcomes require Odoo evidence.

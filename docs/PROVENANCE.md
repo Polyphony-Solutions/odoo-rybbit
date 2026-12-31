@@ -13,7 +13,7 @@ Polyphony Solutions Ltd commissioned this independently authored Odoo integratio
 
 The stock script’s configuration fallback can enable pageview, SPA, query and outbound capture. This integration builds its own finite payload. The pinned endpoint accepts `pageview` and `custom_event`, with a stringified JSON `properties` field. The integration uses only `POST /api/track`. [Tracking script](https://rybbit.com/docs/script) · [Pinned receiver schema](https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/trackingPayload.ts) · [Pinned route registration](https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/index.ts) · [Receiver licence](https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/LICENSE.md)
 
-The candidate remains local pending the owner’s provenance and publication review. This inventory records the implementation inputs and proposed distribution scope. It does not establish clearance for any third-party deployment, trademark licence or future bundled distribution.
+Beta 1 is the first public release. This inventory records its implementation inputs and distribution scope. It does not establish clearance for any third-party deployment, trademark licence or future bundled distribution.
 
 ## Push identity
 
