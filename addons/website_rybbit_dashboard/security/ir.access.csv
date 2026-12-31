@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_web_analytics_designer,Website designer analytics,model_website_rybbit_day,website.group_website_designer,r,
+access_web_analytics_admin,Administrator analytics,model_website_rybbit_day,base.group_system,r,
+web_analytics_company,Web Analytics company boundary,model_website_rybbit_day,,crud,"[('website_id.company_id','in',company_ids)]"

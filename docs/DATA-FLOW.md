@@ -8,6 +8,8 @@ The browser submits finite labels and a first-party CSRF token. For measurement 
 
 Within the successful transaction, Odoo stores an ephemeral receipt with a random nonce, internal website key and finite event fields. After commit it sends only the nonce to a local non-blocking Unix datagram socket. The separate relay consumes a matching committed receipt once, checks its age (five seconds), database name and OID, website flag, cookie bar and neutralisation. It commits the claim before attempting HTTPS. The standard Odoo transient cleanup removes unclaimed rows on its own maintenance schedule. No component scans or drains saved receipts. Missing delivery, receiver outages and uncertain responses can undercount. There is no automatic retry. The business request performs local database work and does not wait for a receiver response.
 
+The optional Web Analytics addon keeps daily counts by website, event, approved source, content key and placement. A successful receipt claim increments one bucket in the same transaction. Odoo maintenance expires buckets older than the 90-day reporting window. [Dashboard guide](WEB-ANALYTICS.md)
+
 | Signal | Counting rule |
 |---|---|
 | `pageview` | One initial event per eligible document, after consent. A new navigation or reload is another pageview. |

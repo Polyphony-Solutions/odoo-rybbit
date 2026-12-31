@@ -1,0 +1,70 @@
+<odoo>
+  <record id="search_counts" model="ir.ui.view">
+    <field name="name">website.rybbit.day.search</field><field name="model">website.rybbit.day</field>
+    <field name="arch" type="xml"><search>
+      <field name="website_id"/><field name="source"/><field name="content"/><field name="placement"/><field name="event"/>
+      <filter name="dates" string="UTC day" date="day"/>
+      <filter name="by_site" string="Website" context="{'group_by': 'website_id'}"/>
+      <filter name="by_source" string="Source" context="{'group_by': 'source'}"/>
+    </search></field>
+  </record>
+  <record id="traffic_graph" model="ir.ui.view">
+    <field name="name">website.rybbit.day.graph</field><field name="model">website.rybbit.day</field>
+    <field name="arch" type="xml"><graph string="Page views" type="bar">
+      <field name="day" interval="day"/><field name="events" type="measure"/>
+    </graph></field>
+  </record>
+  <record id="source_pivot" model="ir.ui.view">
+    <field name="name">website.rybbit.day.pivot</field><field name="model">website.rybbit.day</field>
+    <field name="arch" type="xml"><pivot string="Activity by source">
+      <field name="source" type="row"/><field name="event" type="col"/><field name="events" type="measure"/>
+    </pivot></field>
+  </record>
+  <record id="report_traffic" model="ir.actions.act_window">
+    <field name="name">Page views by day</field><field name="res_model">website.rybbit.day</field>
+    <field name="view_mode">graph,pivot</field><field name="view_id" ref="traffic_graph"/>
+    <field name="domain">[('event','=','pageview')]</field>
+  </record>
+  <record id="report_conversions" model="ir.actions.act_window">
+    <field name="name">Enquiries and confirmed bookings</field><field name="res_model">website.rybbit.day</field>
+    <field name="view_mode">pivot,graph</field><field name="view_id" ref="source_pivot"/>
+    <field name="domain">[('event','in',['generate_lead','booking_confirmed'])]</field>
+  </record>
+  <record id="report_activity" model="ir.actions.act_window">
+    <field name="name">Activity by source</field><field name="res_model">website.rybbit.day</field>
+    <field name="view_mode">pivot,graph</field><field name="view_id" ref="source_pivot"/>
+  </record>
+  <record id="content_pivot" model="ir.ui.view">
+    <field name="name">website.rybbit.day.content.pivot</field><field name="model">website.rybbit.day</field>
+    <field name="arch" type="xml"><pivot string="Content engagement">
+      <field name="content" type="row"/><field name="event" type="col"/><field name="events" type="measure"/>
+    </pivot></field>
+  </record>
+  <record id="report_content" model="ir.actions.act_window">
+    <field name="name">Content engagement</field><field name="res_model">website.rybbit.day</field>
+    <field name="view_mode">pivot,graph</field><field name="view_id" ref="content_pivot"/>
+    <field name="domain">[('event','in',['pageview','article_engaged','cta_clicked'])]</field>
+  </record>
+  <record id="dashboard_view" model="ir.ui.view">
+    <field name="name">Web Analytics</field><field name="model">board.board</field>
+    <field name="arch" type="xml"><form string="Web Analytics"><board style="1-1">
+      <column>
+        <action name="%(report_traffic)d" domain="[('event','=','pageview')]" string="Page views by day" view_mode="graph"/>
+        <action name="%(report_content)d" domain="[('event','in',['pageview','article_engaged','cta_clicked'])]" string="Content engagement" view_mode="pivot"/>
+      </column>
+      <column>
+        <action name="%(report_conversions)d" domain="[('event','in',['generate_lead','booking_confirmed'])]" string="Enquiries and confirmed bookings" view_mode="pivot"/>
+        <action name="%(report_activity)d" string="Activity by source" view_mode="pivot"/>
+      </column>
+    </board></form></field>
+  </record>
+  <record id="dashboard" model="ir.actions.act_window">
+    <field name="name">Web Analytics</field><field name="res_model">board.board</field>
+    <field name="path">web-analytics</field>
+    <field name="view_mode">form</field><field name="view_id" ref="dashboard_view"/>
+    <field name="context">{'disable_toolbar': True}</field>
+  </record>
+  <menuitem id="menu_analytics" name="Web Analytics" parent="website.menu_reporting" action="dashboard" sequence="12" groups="website.group_website_designer,base.group_system"/>
+  <menuitem id="menu_detail" name="Web Analytics Detail" parent="website.menu_reporting" action="report_activity" sequence="13" groups="website.group_website_designer,base.group_system"/>
+  <menuitem id="menu_dashboards" name="Web Analytics" parent="spreadsheet_dashboard.spreadsheet_dashboard_menu_root" action="dashboard" sequence="90" groups="website.group_website_designer,base.group_system"/>
+</odoo>
