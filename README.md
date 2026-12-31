@@ -1,4 +1,4 @@
-![Polyphony Solutions](brand/polyphony-solutions.svg)
+<img src="brand/polyphony-navy.gif" alt="Polyphony Solutions" width="180" height="180">
 
 # Website measurement for Odoo 20 and Rybbit
 
