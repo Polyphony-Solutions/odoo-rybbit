@@ -1,0 +1,8 @@
+<odoo>
+  <template id="public_marker" inherit_id="website.layout">
+    <xpath expr="//footer" position="after">
+        <t t-set="rb" t-value="request.env.website._rybbit_context()"/>
+        <span t-if="rb" hidden="hidden" id="rybbit-public" t-att-data-page="rb['page_class']" t-att-data-csrf="request.csrf_token()"/>
+    </xpath>
+  </template>
+</odoo>

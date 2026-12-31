@@ -1,0 +1,15 @@
+<odoo>
+  <record id="settings_view" model="ir.ui.view">
+    <field name="name">res.config.settings.rybbit</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//block[@id='website_settings']" position="inside">
+        <setting string="Rybbit public website measurement" groups="base.group_system"
+                 help="Count approved public pages and actions after optional-cookie consent. Requires this website’s cookie bar and a configured local relay.">
+          <field name="rybbit_enabled"/>
+        </setting>
+      </xpath>
+    </field>
+  </record>
+</odoo>

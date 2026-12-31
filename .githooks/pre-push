@@ -1,0 +1,21 @@
+#!/bin/sh
+# A clone is local-only until the owner enables release and binds the SSH alias.
+set -eu
+test "$(git config --local --get polyphony.pushApproved || true)" = true || {
+    echo "Local-only candidate. Publication requires owner approval." >&2
+    exit 1
+}
+if [ -n "${GIT_SSH_COMMAND:-}${GIT_SSH:-}${GIT_SSH_VARIANT:-}" ] ||
+   [ "$(git config --get core.sshCommand)" != 'ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' ]; then
+    echo "The verified repository SSH transport is required" >&2
+    exit 1
+fi
+case "$2" in
+    git@github-polyphony:Polyphony-Solutions/odoo-rybbit.git) ;;
+    *) echo "Unexpected push URL" >&2; exit 1 ;;
+esac
+identity=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -T git@github-polyphony 2>&1) || :
+case "$identity" in
+    "Hi PS-LAustin! You've successfully authenticated, but GitHub does not provide shell access.") ;;
+    *) echo "PS-LAustin SSH identity required" >&2; exit 1 ;;
+esac
